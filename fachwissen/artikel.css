@@ -1,0 +1,324 @@
+/* =====================================================================
+   Fachwissen – Artikel- und Übersichtsseiten
+   Eigenes Stylesheet, weil die Startseite ihre Gestaltung inline trägt.
+   Farben, Schriften und Maße sind mit index.html abgeglichen.
+   Diese Seiten kommen ohne JavaScript aus.
+   ===================================================================== */
+
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/inter-v20-latin-regular.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/inter-v20-latin-500.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/inter-v20-latin-600.woff2') format('woff2');}
+@font-face{font-family:'Fira Sans';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/fira-sans-v18-latin-500.woff2') format('woff2');}
+@font-face{font-family:'Fira Sans';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/fira-sans-v18-latin-600.woff2') format('woff2');}
+@font-face{font-family:'Fira Sans';font-style:normal;font-weight:300;font-display:swap;src:url('../fonts/fira-sans-v18-latin-300.woff2') format('woff2');}
+
+:root{
+  --ink-950:#0a121d;
+  --ink-900:#0f1a28;
+  --ink-line:rgba(255,255,255,.08);
+  --ink-line-2:rgba(255,255,255,.16);
+  --on-ink:#edeff2;
+  --on-ink-2:#aeb6c2;
+  --on-ink-3:#848e9c;
+
+  --paper:#f4f3ef;
+  --surface:#ffffff;
+  --line:#e0ddd5;
+  --line-strong:#c9c5bb;
+  --text:#0f1a28;
+  --text-2:#475262;
+  --text-3:#5e6876;
+
+  --accent:#2b5a86;
+  --accent-hover:#234a70;
+  --accent-bright:#8fb8de;
+  --accent-soft:rgba(43,90,134,.10);
+
+  --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display:'Fira Sans', 'Inter', system-ui, sans-serif;
+  --font-logo:'Fira Sans', 'Inter', system-ui, sans-serif;
+
+  --radius-sm:4px;
+  --radius:8px;
+
+  --wrap:1200px;
+  --gutter:clamp(20px, 4vw, 40px);
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:1.0625rem;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{width:100%; max-width:var(--wrap); margin-inline:auto; padding-inline:var(--gutter);}
+.wrap.schmal{max-width:760px;}
+
+a{color:var(--accent); text-decoration:underline; text-underline-offset:2px;}
+a:hover{color:var(--accent-hover);}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+/* auf dunklem Grund die helle Stufe (mind. 3:1) */
+.seiten-kopf :focus-visible, .seiten-fuss :focus-visible, .leistungskasten :focus-visible{outline-color:var(--accent-bright);}
+
+.skip-link{
+  position:absolute; left:-9999px; top:0; z-index:10;
+  background:var(--ink-950); color:#fff; padding:12px 18px; border-radius:0 0 var(--radius-sm) 0;
+  text-decoration:none;
+}
+.skip-link:focus{left:0;}
+
+/* ---------------------------------------------------------------- Kopf */
+.seiten-kopf{background:var(--ink-950); color:var(--on-ink); border-bottom:1px solid var(--ink-line);}
+.kopf-innen{display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:76px; flex-wrap:wrap;}
+.logo{display:inline-flex; flex-direction:column; line-height:1; text-decoration:none; color:inherit; padding-block:12px;}
+.logo b{font-family:var(--font-logo); font-weight:300; font-size:26px; letter-spacing:.02em; color:#fff;}
+.logo span{margin-top:5px; font-family:var(--font-body); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--on-ink-2);}
+.seiten-kopf nav{display:flex; gap:24px; flex-wrap:wrap; padding-bottom:6px;}
+.seiten-kopf nav a{color:var(--on-ink-2); text-decoration:none; font-size:.9375rem;}
+.seiten-kopf nav a:hover{color:#fff;}
+/* Sprachumschalter (Beiträge mit englischer Fassung, englische Leitfäden unter /en/guides/) */
+.seiten-kopf nav{align-items:center;}
+.seiten-kopf nav .sprache{display:inline-flex; align-items:center; min-height:32px; padding:0 12px; border:1px solid var(--ink-line-2); border-radius:var(--radius-sm); font-size:.8125rem; letter-spacing:.04em;}
+
+/* --------------------------------------------------------- Brotkrumen */
+.brotkrumen{font-size:.8125rem; color:var(--text-3); margin:28px 0 0;}
+.brotkrumen a{color:var(--text-3);}
+.brotkrumen a:hover{color:var(--accent);}
+.brotkrumen span[aria-hidden]{margin-inline:6px; color:var(--line-strong);}
+
+/* ------------------------------------------------------------- Artikel */
+.artikel-kopf{margin:20px 0 40px; padding-bottom:28px; border-bottom:1px solid var(--line);}
+.marke{
+  display:inline-block; margin:0 6px 10px 0; padding:3px 10px;
+  border:1px solid var(--line-strong); border-radius:var(--radius-sm);
+  font-size:.75rem; letter-spacing:.04em; text-transform:uppercase; color:var(--text-3);
+}
+
+/* Kategorien tragen einen farbigen Punkt, wie schon auf der Startseite.
+   Die drei ursprünglichen Farben sind unverändert übernommen; die vier
+   Kategorien, die im Notion-Themenspeicher hinzugekommen sind, ergänzen sie
+   in derselben gedeckten Sättigung. */
+.marke--kategorie{position:relative; padding-left:24px;}
+.marke--kategorie::before{
+  content:""; position:absolute; left:10px; top:50%; transform:translateY(-50%);
+  width:8px; height:8px; border-radius:50%;
+  background:var(--kat, var(--line-strong));
+}
+:root{
+  --kat-bauphysik:#2f5d8a; --kat-bauschaeden:#8a3a2f; --kat-gutachten-recht:#3f6b5a;
+  --kat-baubetrieb:#8a5a2f; --kat-bauherrenwissen:#5a4a8a; --kat-hausverwaltung-bestand:#8a2f5d;
+  --kat-energie-foerderung:#246b5e;
+}
+[data-kategorie="bauphysik"]{--kat:var(--kat-bauphysik);}
+[data-kategorie="bauschaeden"]{--kat:var(--kat-bauschaeden);}
+[data-kategorie="gutachten-recht"]{--kat:var(--kat-gutachten-recht);}
+[data-kategorie="baubetrieb"]{--kat:var(--kat-baubetrieb);}
+[data-kategorie="bauherrenwissen"]{--kat:var(--kat-bauherrenwissen);}
+[data-kategorie="hausverwaltung-bestand"]{--kat:var(--kat-hausverwaltung-bestand);}
+[data-kategorie="energie-foerderung"]{--kat:var(--kat-energie-foerderung);}
+.artikel-kopf h1{
+  font-family:var(--font-display); font-weight:600;
+  font-size:clamp(1.75rem, 4vw, 2.625rem); line-height:1.2;
+  margin:6px 0 16px; letter-spacing:-.01em;
+}
+.artikel-meta{font-size:.875rem; color:var(--text-3); margin:0; line-height:1.7;}
+
+.prosa{font-size:1.0625rem;}
+.prosa h2{
+  font-family:var(--font-display); font-weight:600;
+  font-size:clamp(1.25rem, 2.4vw, 1.625rem); line-height:1.3;
+  margin:52px 0 16px; letter-spacing:-.005em;
+}
+.prosa h3{font-family:var(--font-display); font-weight:600; font-size:1.125rem; margin:36px 0 12px;}
+.prosa p{margin:0 0 20px;}
+.prosa strong{font-weight:600; color:var(--text);}
+.prosa em{font-style:italic;}
+.prosa ul,.prosa ol{margin:0 0 20px; padding-left:1.4em;}
+.prosa li{margin-bottom:8px;}
+.prosa li.abhaken{list-style:none; margin-left:-1.4em; padding-left:1.9em; position:relative;}
+.prosa li.abhaken::before{
+  content:""; position:absolute; left:0; top:.45em;
+  width:16px; height:16px; border:2px solid var(--line-strong); border-radius:4px;
+}
+.prosa li.abhaken.erledigt::before{border-color:var(--accent); background:var(--accent-soft);}
+.prosa hr{border:0; border-top:1px solid var(--line); margin:44px 0;}
+.prosa code{font-size:.9em; padding:1px 5px; border-radius:4px; background:rgba(15,26,40,.06);}
+
+.prosa table{width:100%; border-collapse:collapse; margin:0 0 24px; font-size:.9375rem;}
+.prosa th,.prosa td{border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top;}
+.prosa th{background:rgba(15,26,40,.04); font-weight:600;}
+
+.prosa blockquote{
+  margin:0 0 24px; padding:16px 20px;
+  border-left:3px solid var(--line-strong); background:var(--surface);
+  color:var(--text-2); border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+}
+.prosa blockquote p:last-child{margin-bottom:0;}
+.prosa blockquote.todo{
+  border-left-color:var(--accent); background:var(--accent-soft); color:var(--text);
+}
+.prosa blockquote.todo strong{color:var(--accent-hover);}
+
+/* Fußnoten der markdown-Erweiterung */
+.prosa .footnote{margin-top:52px; padding-top:24px; border-top:1px solid var(--line); font-size:.875rem; color:var(--text-2);}
+.prosa .footnote hr{display:none;}
+.prosa .footnote ol{padding-left:1.2em;}
+.prosa .footnote li{margin-bottom:10px;}
+.prosa .footnote li p{margin-bottom:6px; overflow-wrap:anywhere;}  /* viele Rücksprung-Pfeile und lange Adressen umbrechen */
+.prosa sup[id^="fnref"] a{text-decoration:none; font-weight:600; padding-inline:2px;}
+.prosa .footnote-backref{text-decoration:none; margin-left:4px;}
+
+.entwurfswarnung{
+  margin:28px 0 0; padding:16px 20px;
+  border:1px solid var(--accent); border-left-width:4px; border-radius:var(--radius-sm);
+  background:var(--accent-soft); font-size:.9375rem; line-height:1.65;
+}
+.entwurfswarnung code{background:rgba(15,26,40,.08);}
+
+/* ----------------------------------------------------------- Übersicht */
+.uebersicht-kopf{margin:20px 0 40px; padding-bottom:28px; border-bottom:1px solid var(--line);}
+.uebersicht-kopf h1{
+  font-family:var(--font-display); font-weight:600;
+  font-size:clamp(1.875rem, 4vw, 2.75rem); margin:6px 0 12px; letter-spacing:-.01em;
+}
+.uebersicht-kopf p{margin:0; color:var(--text-2);}
+
+/* Filter-Chips (Hashtags) über der Übersicht – reine CSS-Lösung, siehe filter_html() im Seitenbauer */
+.filter{margin:-8px 0 32px;}
+.filter-titel{margin:14px 0 8px; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--text-3);}
+.chips{display:flex; flex-wrap:wrap; gap:8px;}
+.chips input{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
+.chips label{
+  --chip:var(--text-2);
+  display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 14px;
+  border:1px solid var(--line-strong); border-radius:var(--radius-sm); background:var(--surface);
+  font-size:.875rem; font-weight:500; color:var(--chip); cursor:pointer; user-select:none;
+  transition:border-color .15s ease, background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.chips label span{font-size:.75rem; font-weight:400; color:var(--text-3);}
+.chips label:hover{border-color:var(--kat, var(--accent));}
+.chips input:focus-visible+label{outline:2px solid var(--accent); outline-offset:2px;}
+.chips input:checked+label{
+  background:var(--kat, var(--ink-900)); border-color:var(--kat, var(--ink-900)); color:#fff;
+  box-shadow:0 2px 10px rgba(15,26,40,.16);
+}
+.chips input:checked+label span{color:rgba(255,255,255,.75);}
+
+.karten{list-style:none; margin:0 0 72px; padding:0; display:grid; gap:24px; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));}
+.karte{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:24px 24px 20px;
+}
+.karte .marken{margin-bottom:10px;}
+.karte h2{font-family:var(--font-display); font-weight:600; font-size:1.1875rem; line-height:1.35; margin:0 0 10px;}
+.karte h2 a{color:var(--text); text-decoration:none;}
+.karte h2 a:hover{color:var(--accent);}
+.karte p{margin:0 0 12px; color:var(--text-2); font-size:.9375rem;}
+.karte-meta{font-size:.8125rem; color:var(--text-3); margin:0;}
+.leer{padding:40px 0 80px; color:var(--text-3);}
+
+/* Download-Kasten einer Vorlage, oben auf der Seite */
+.downloads{
+  margin:0 0 36px; padding:22px 24px 18px;
+  background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--accent);
+  border-radius:var(--radius);
+}
+.downloads h2{font-family:var(--font-display); font-weight:600; font-size:1.125rem; margin:0 0 6px;}
+.downloads p{margin:0 0 14px; font-size:.9375rem; color:var(--text-2);}
+.downloads ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px;}
+.downloads .download{
+  display:inline-flex; flex-direction:column; gap:2px; min-width:160px; padding:10px 14px;
+  border:1px solid var(--line-strong); border-radius:var(--radius-sm); text-decoration:none;
+  color:var(--text); background:var(--paper);
+  transition:border-color .15s ease, background .15s ease;
+}
+.downloads .download:hover{border-color:var(--accent); background:#fff;}
+.downloads .download b{font-weight:600;}
+.downloads .download span{font-size:.8125rem; color:var(--text-3);}
+
+/* Kasten „Passende Leistung“ unter dem Artikel – die Leistungsseite, zu der der
+   Beitrag hinführt (leistungskasten_html() im Seitenbauer, Regeln in tools/leistungen.py) */
+.leistungskasten{
+  margin:56px 0 0; padding:clamp(24px, 4vw, 36px);
+  background:var(--ink-950); color:var(--on-ink); border-radius:var(--radius);
+}
+.leistungskasten .eyebrow{
+  display:block; margin-bottom:10px;
+  font-size:.75rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--on-ink-3);
+}
+.leistungskasten h2{font-family:var(--font-display); font-weight:600; font-size:1.375rem; line-height:1.3; margin:0 0 10px;}
+.leistungskasten h2 a{color:#fff; text-decoration:none;}
+.leistungskasten h2 a:hover{color:var(--accent-bright);}
+.leistungskasten p{margin:0 0 18px; font-size:1rem; line-height:1.65; color:var(--on-ink-2); max-width:62ch;}
+.leistungskasten .aktionen{display:flex; flex-wrap:wrap; gap:10px; margin:0;}
+.leistungskasten .btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:48px; padding:0 22px;
+  border:1px solid transparent; border-radius:var(--radius-sm);
+  font-size:.9375rem; font-weight:500; text-decoration:none; white-space:nowrap;
+}
+.leistungskasten .btn-primary{background:var(--accent); color:#fff;}
+.leistungskasten .btn-primary:hover{background:var(--accent-hover); color:#fff;}
+.leistungskasten .btn-outline{border-color:rgba(255,255,255,.3); color:#fff;}
+.leistungskasten .btn-outline:hover{border-color:#fff; color:#fff;}
+.leistungskasten .klein{margin:14px 0 0; font-size:.8125rem; color:var(--on-ink-3);}
+/* Hinweis auf die Seite der Zielgruppe (z. B. Hausverwaltungen), siehe leistungen.zielgruppen_seite() */
+.leistungskasten .zielgruppen-hinweis{margin:10px 0 0; font-size:.875rem;}
+.leistungskasten .zielgruppen-hinweis a{color:var(--accent-bright); text-decoration:none;}
+.leistungskasten .zielgruppen-hinweis a:hover{color:#fff;}
+.seiten-fuss .rechtliches + .rechtliches{margin-top:6px;}
+
+/* Übersicht der Vorlagen (fachwissen/vorlagen/): Download-Knöpfe je Karte, Hinweis auf die Rechner */
+.downloads-zeile{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0;}
+.karte .download{
+  display:inline-flex; align-items:center; min-height:34px; padding:0 12px;
+  border:1px solid var(--line-strong); border-radius:var(--radius-sm); background:var(--paper);
+  color:var(--text); text-decoration:none; font-size:.8125rem; font-weight:600;
+  transition:border-color .15s ease, color .15s ease;
+}
+.karte .download:hover{border-color:var(--accent); color:var(--accent-hover);}
+.downloads-zeile .beitrag{margin-left:auto; font-size:.8125rem;}
+.werkzeug-hinweis{margin:-12px 0 28px; padding:12px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); font-size:.9375rem;}
+.werkzeug-hinweis p{margin:0;}
+
+/* Passende Fachbeiträge unter dem Artikel – dieselben Karten wie in der Übersicht */
+.weiterlesen{margin:56px 0 0; padding-top:28px; border-top:1px solid var(--line);}
+.weiterlesen h2{font-family:var(--font-display); font-weight:600; font-size:1.375rem; line-height:1.3; margin:0 0 20px;}
+.weiterlesen .karten{grid-template-columns:1fr; margin-bottom:48px;}
+.karte h3{font-family:var(--font-display); font-weight:600; font-size:1.1875rem; line-height:1.35; margin:0 0 10px;}
+.karte h3 a{color:var(--text); text-decoration:none;}
+.karte h3 a:hover{color:var(--accent);}
+
+/* -------------------------------------------------------------- Fuß */
+.seiten-fuss{background:var(--ink-950); color:var(--on-ink-2); margin-top:72px; padding:48px 0 40px; font-size:.9375rem;}
+.seiten-fuss p{margin:0 0 10px;}
+.seiten-fuss strong{color:#fff; font-weight:600;}
+.seiten-fuss a{color:var(--on-ink-2);}
+.seiten-fuss a:hover{color:#fff;}
+.seiten-fuss .rechtliches{margin-top:18px;}
+.seiten-fuss .klein{margin-top:18px; font-size:.8125rem; color:var(--on-ink-3);}
+
+@media (max-width:640px){
+  body{font-size:1rem;}
+  .kopf-innen{min-height:0; padding-block:12px;}
+  .seiten-kopf nav{gap:18px;}
+  .karten{grid-template-columns:1fr;}
+}
+
+
+@media print{
+  .leistungskasten{display:none;}
+  .seiten-kopf,.seiten-fuss,.brotkrumen,.skip-link,.entwurfswarnung,.weiterlesen{display:none;}
+  body{background:#fff; font-size:11pt;}
+  .prosa h2{margin-top:24pt;}
+  a{color:inherit; text-decoration:none;}
+  .prosa .footnote{page-break-before:auto;}
+}
